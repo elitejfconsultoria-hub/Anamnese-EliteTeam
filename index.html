@@ -340,6 +340,15 @@ async function enviar(){if(enviando)return;enviando=true;const btn=$('#next'),ba
  else{window.__ultimoEnvio=payload;setTimeout(sucesso,300)} /* fora do Apps Script: prévia local */
 }
 load();aplicarSexo();hormdet();avaldet();show();
+/* Aberta com ?lead=ID (link da planilha de leads): preenche o que a pessoa já respondeu na ficha, sem apagar o que ela digitou aqui */
+function preencher(v){if(!v)return;
+ const txt=(k,val)=>{const e=$('#'+k);if(e&&!e.value&&val)e.value=String(val).replace(',','.')};
+ const rad=(k,val)=>{if(!val||document.querySelector(`[name="${k}"]:checked`))return;const e=document.querySelector(`[name="${k}"][value="${CSS.escape(val)}"]`);if(e)e.checked=true};
+ txt('nome',v.nome);txt('whats',v.whats);txt('alt',v.alt);txt('peso',v.peso);rad('sexo',v.sexo);rad('obj',v.obj);
+ if(v.treina==='Não')rad('exp','Nunca treinei');
+ aplicarSexo();show();save()}
+try{const id=new URLSearchParams(location.search).get('lead');
+ if(id&&window.ENVIO_URL)fetch(window.ENVIO_URL+'?acao=lead&id='+encodeURIComponent(id)).then(r=>r.json()).then(r=>preencher(r&&r.lead)).catch(()=>{})}catch(e){}
 })();
 </script>
 </body>
