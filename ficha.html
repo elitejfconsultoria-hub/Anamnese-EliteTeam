@@ -22,7 +22,7 @@ header small{display:block;font-size:11px;color:var(--mute);letter-spacing:.12em
 main{max-width:560px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px 64px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px)}
 label{display:block;font-size:14px;margin:16px 0 6px;color:#ddd2cb}
-input[type=text],input[type=tel],input[type=number]{width:100%;font:16px Poppins,sans-serif;color:var(--ink);background:#151210;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+input[type=text],input[type=tel],input[type=number],input[type=date]{width:100%;font:16px Poppins,sans-serif;color:var(--ink);background:#151210;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
 input:focus,button:focus-visible,.chip:focus-within{outline:2px solid var(--rose);outline-offset:2px}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -51,7 +51,7 @@ button:disabled{opacity:.6;cursor:wait}
   <label for="whats">WhatsApp com DDD *</label><input type="tel" id="whats" name="whats" placeholder="(00) 00000-0000" autocomplete="tel">
   <label>Sexo *</label><div class="chips" data-r="sexo"></div>
   <div class="row">
-   <div><label for="idade">Idade</label><input type="number" id="idade" name="idade" inputmode="numeric" placeholder="Ex.: 28"></div>
+   <div><label for="nasc">Nascimento</label><input type="date" id="nasc" name="nasc"></div>
    <div><label for="alt">Altura (cm)</label><input type="number" id="alt" name="alt" inputmode="numeric" placeholder="Ex.: 165"></div>
    <div><label for="peso">Peso (kg)</label><input type="number" id="peso" name="peso" step="0.1" inputmode="decimal" placeholder="Ex.: 64,5"></div>
   </div>

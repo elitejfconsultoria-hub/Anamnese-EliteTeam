@@ -344,7 +344,7 @@ load();aplicarSexo();hormdet();avaldet();show();
 function preencher(v){if(!v)return;
  const txt=(k,val)=>{const e=$('#'+k);if(e&&!e.value&&val)e.value=String(val).replace(',','.')};
  const rad=(k,val)=>{if(!val||document.querySelector(`[name="${k}"]:checked`))return;const e=document.querySelector(`[name="${k}"][value="${CSS.escape(val)}"]`);if(e)e.checked=true};
- txt('nome',v.nome);txt('whats',v.whats);txt('alt',v.alt);txt('peso',v.peso);rad('sexo',v.sexo);rad('obj',v.obj);
+ txt('nome',v.nome);txt('whats',v.whats);txt('nasc',v.nasc);txt('alt',v.alt);txt('peso',v.peso);rad('sexo',v.sexo);rad('obj',v.obj);
  if(v.treina==='Não')rad('exp','Nunca treinei');
  aplicarSexo();show();save()}
 try{const id=new URLSearchParams(location.search).get('lead');
